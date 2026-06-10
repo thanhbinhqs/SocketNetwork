@@ -1,0 +1,156 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d"
+        d:DesignWidth="1100" d:DesignHeight="700"
+        x:Class="SocketNetwork.Avalonia.MainWindow"
+        Title="SocketNetwork — Real-time Node Communication"
+        MinWidth="800" MinHeight="500"
+        Width="1100" Height="700"
+        WindowStartupLocation="CenterScreen">
+    
+    <Grid RowDefinitions="*,Auto" Margin="0">
+        <!-- Dark background -->
+        <Grid.Background>
+            <SolidColorBrush Color="#1E1E1E" />
+        </Grid.Background>
+
+        <!-- ========== MAIN CONTENT ========== -->
+        <Grid ColumnDefinitions="280,*" Grid.Row="0" Margin="4">
+
+            <!-- LEFT: Node List -->
+            <Border BorderBrush="#3E3E3E" BorderThickness="1" Margin="2" CornerRadius="4">
+                <DockPanel>
+                    <TextBlock Text="Online Nodes"
+                               Foreground="#00E5FF"
+                               FontWeight="Bold"
+                               FontSize="14"
+                               Margin="8"
+                               DockPanel.Dock="Top" />
+                    <ListBox x:Name="NodeListBox"
+                             Background="#282828"
+                             Foreground="#A8E6CF"
+                             BorderThickness="0">
+                        <ListBox.ItemTemplate>
+                            <DataTemplate>
+                                <TextBlock Text="{Binding}" TextWrapping="Wrap" Margin="4,2" />
+                            </DataTemplate>
+                        </ListBox.ItemTemplate>
+                    </ListBox>
+                </DockPanel>
+            </Border>
+
+            <!-- RIGHT: Log Console -->
+            <Border BorderBrush="#3E3E3E" BorderThickness="1" Margin="2" CornerRadius="4"
+                    Grid.Column="1">
+                <DockPanel>
+                    <TextBlock Text="Log Console"
+                               Foreground="#00E5FF"
+                               FontWeight="Bold"
+                               FontSize="14"
+                               Margin="8"
+                               DockPanel.Dock="Top" />
+                    <ScrollViewer x:Name="LogScrollViewer"
+                                  Background="#141414"
+                                  DockPanel.Dock="Bottom">
+                        <ItemsControl x:Name="LogListBox"
+                                      Background="Transparent"
+                                      Margin="4">
+                            <ItemsControl.ItemsPanel>
+                                <ItemsPanelTemplate>
+                                    <VirtualizingStackPanel />
+                                </ItemsPanelTemplate>
+                            </ItemsControl.ItemsPanel>
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <TextBlock Text="{Binding DisplayText}"
+                                               TextWrapping="Wrap"
+                                               Foreground="{Binding Color}"
+                                               FontFamily="Consolas"
+                                               FontSize="12"
+                                               Margin="2,1" />
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </ScrollViewer>
+                </DockPanel>
+            </Border>
+        </Grid>
+
+        <!-- ========== BOTTOM BAR ========== -->
+        <Border Background="#2D2D2D" Grid.Row="1" Padding="8" Height="48">
+            <DockPanel>
+                <!-- Status -->
+                <TextBlock x:Name="StatusLabel"
+                           Text="○ Stopped"
+                           Foreground="#888"
+                           FontWeight="Bold"
+                           VerticalAlignment="Center"
+                           Margin="8,0"
+                           DockPanel.Dock="Left" />
+
+                <!-- Separator -->
+                <Rectangle Width="1" Fill="#3E3E3E" Margin="4,4"
+                           DockPanel.Dock="Left" />
+
+                <!-- Node ID -->
+                <TextBlock Text="Node ID:"
+                           Foreground="#CCC"
+                           VerticalAlignment="Center"
+                           Margin="8,0,4,0"
+                           DockPanel.Dock="Left" />
+                <TextBox x:Name="NodeIdTextBox"
+                         Width="150"
+                         Background="#3C3C3C"
+                         Foreground="White"
+                         BorderThickness="1"
+                         BorderBrush="#555"
+                         VerticalAlignment="Center"
+                         Margin="0,0,12,0"
+                         DockPanel.Dock="Left" />
+
+                <!-- TCP Port -->
+                <TextBlock Text="Port:"
+                           Foreground="#CCC"
+                           VerticalAlignment="Center"
+                           Margin="0,0,4,0"
+                           DockPanel.Dock="Left" />
+                <TextBox x:Name="PortTextBox"
+                         Width="60"
+                         Background="#3C3C3C"
+                         Foreground="White"
+                         BorderThickness="1"
+                         BorderBrush="#555"
+                         VerticalAlignment="Center"
+                         Margin="0,0,12,0"
+                         DockPanel.Dock="Left" />
+
+                <!-- Buttons -->
+                <Button x:Name="StartButton"
+                        Content="▶  Start"
+                        Background="#006600"
+                        Foreground="White"
+                        BorderBrush="#00CC00"
+                        FontWeight="Bold"
+                        Width="100"
+                        Height="30"
+                        VerticalAlignment="Center"
+                        Margin="4,0"
+                        DockPanel.Dock="Left" />
+                <Button x:Name="StopButton"
+                        Content="■  Stop"
+                        Background="#660000"
+                        Foreground="White"
+                        BorderBrush="#CC0000"
+                        FontWeight="Bold"
+                        Width="100"
+                        Height="30"
+                        VerticalAlignment="Center"
+                        Margin="4,0"
+                        IsEnabled="False"
+                        DockPanel.Dock="Left" />
+            </DockPanel>
+        </Border>
+    </Grid>
+</Window>
